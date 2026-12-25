@@ -328,8 +328,7 @@ def _plot_lshape_results(results: List[Dict], domain: LShapeDomain2D, n_seeds: i
         ax.set_xlim(-1.08, 1.08)
         ax.set_ylim(-1.08, 1.08)
         ax.set_title(res["name"], fontsize=11.0, fontweight="bold")
-        ax.set_xticks([])
-        ax.set_yticks([])
+        ax.axis("off")
 
     for extra_idx in range(n, len(axes_flat)):
         axes_flat[extra_idx].axis("off")

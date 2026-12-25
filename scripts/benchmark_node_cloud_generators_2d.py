@@ -326,8 +326,7 @@ def _plot_comparison(results: List[Dict], domain, domain_kind: str, n_seeds: int
         ax.set_xlim(xmin - pad, xmax + pad)
         ax.set_ylim(ymin - pad, ymax + pad)
         ax.set_title(res["name"], fontsize=11.0, fontweight="bold")
-        ax.set_xticks([])
-        ax.set_yticks([])
+        ax.axis("off")
 
     if len(axes_flat) > n:
         handles, labels = axes_flat[0].get_legend_handles_labels()
