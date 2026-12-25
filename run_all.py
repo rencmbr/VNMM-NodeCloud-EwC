@@ -111,7 +111,7 @@ BENCHMARKS = {
         "cmd": ["scripts/benchmark_revision_diagnostics_2d.py", "--part", "all"],
     },
     "diagnostics-m1": {
-        "tables": "Sec. 5.4 (QMC)",
+        "tables": "Sec. 4.4 (QMC)",
         "desc": "M1: s_div sweep (Sobol' vs. PDS+Rep) and penalty-free L-shape QMC test",
         "cmd": ["scripts/benchmark_revision_diagnostics_2d.py", "--part", "m1"],
     },

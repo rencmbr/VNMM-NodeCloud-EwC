@@ -142,7 +142,7 @@ python3 run_all.py --figures
 | **Table 11** | Hyperparameter sensitivity ($k \in \{4,6,8,12\}$, $\widehat{\mathrm{Tol}} \in \{0.40\text{--}1.20\}$, $n_{\mathrm{relax}} \in \{0\text{--}24\}$) | `python3 run_all.py --bench diagnostics-m4` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
 | **Tables 12–13** | 5-lobe starfish & eccentric coaxial cable (spatial & director axes) | `python3 run_all.py --bench complex` | `scripts/results/benchmark_complex_domains_2d.json` |
 | **Table 14** | 3-level eccentric coaxial TEM gap-refinement (6 strategies, $N \approx 300 \to 1{,}207$) | `python3 run_all.py --bench diagnostics-m3` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
-| **Sec. 5.4 (QMC)** | $s_{\mathrm{div}}$ sweep (Sobol' vs. PDS + Repulsion) & penalty-free L-shape QMC test | `python3 run_all.py --bench diagnostics-m1` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
+| **Sec. 4.4 (QMC)** | $s_{\mathrm{div}}$ sweep (Sobol' vs. PDS + Repulsion) & penalty-free L-shape QMC test | `python3 run_all.py --bench diagnostics-m1` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
 
 To run all tests, all benchmark campaigns, and regenerate all 8 figures end-to-end:
 
