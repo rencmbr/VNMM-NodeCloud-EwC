@@ -101,12 +101,12 @@ BENCHMARKS = {
         "cmd": ["scripts/benchmark_h_refinement_2d.py"],
     },
     "complex": {
-        "tables": "Tables 12-15, Figs. 7-8",
+        "tables": "Tables 12-14, Figs. 7-8",
         "desc": "5-seed benchmarks on 5-lobe starfish and eccentric coaxial cable",
         "cmd": ["scripts/benchmark_complex_domains_2d.py"],
     },
     "diagnostics": {
-        "tables": "Tables 10-11, 16 & QMC",
+        "tables": "Tables 10-11, 15 & QMC",
         "desc": "All diagnostics: M1 (QMC), M2 (runtime), M3 (coax gap ref.), M4 (sensitivity)",
         "cmd": ["scripts/benchmark_revision_diagnostics_2d.py", "--part", "all"],
     },
@@ -121,7 +121,7 @@ BENCHMARKS = {
         "cmd": ["scripts/benchmark_revision_diagnostics_2d.py", "--part", "m2"],
     },
     "diagnostics-m3": {
-        "tables": "Table 16",
+        "tables": "Table 15",
         "desc": "M3: 3-level 5-seed eccentric coaxial TEM gap-refinement (6 strategies)",
         "cmd": ["scripts/benchmark_revision_diagnostics_2d.py", "--part", "m3"],
     },

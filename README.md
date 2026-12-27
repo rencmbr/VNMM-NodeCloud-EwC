@@ -55,8 +55,8 @@ VNMM-NodeCloud-EwC/
 │   ├── benchmark_director_strategies_2d.py         # Table 7, Fig. 4 (9 interior director strategies)
 │   ├── benchmark_spatial_with_guided_directors_2d.py # Table 8, Fig. 5 (200-run paired cross-validation)
 │   ├── benchmark_h_refinement_2d.py                # Table 9, Fig. 6 (extended h-refinement + runtime scaling)
-│   ├── benchmark_complex_domains_2d.py             # Tables 12-15, Figs. 7-8 (starfish & eccentric coax)
-│   ├── benchmark_revision_diagnostics_2d.py        # Tables 10-11, 16 & QMC diagnostics (M1-M4)
+│   ├── benchmark_complex_domains_2d.py             # Tables 12-14, Figs. 7-8 (starfish & eccentric coax)
+│   ├── benchmark_revision_diagnostics_2d.py        # Tables 10-11, 15 & QMC diagnostics (M1-M4)
 │   ├── replot_all_paper_figures_2d.py              # Regenerate Figs. 1-8 directly from saved JSONs
 │   └── results/                                    # Precomputed JSON benchmark datasets
 │       ├── benchmark_node_cloud_generators_2d_rect.json
@@ -126,7 +126,7 @@ To regenerate **all 8 figures** in seconds from the archived JSON outputs:
 python3 run_all.py --figures
 ```
 
-### Numerical Benchmarks & Tables (Tables 3–16)
+### Numerical Benchmarks & Tables (Tables 3–15)
 
 *(Tables 1, 2, and 6 are qualitative/complexity survey tables compiled from the literature and algorithmic structure.)*
 
@@ -140,8 +140,8 @@ python3 run_all.py --figures
 | **Table 9** | Extended $h$-refinement slopes (square 6 levels to $N \approx 2{,}222$ + Sobol', disk, L-shape) | `python3 run_all.py --bench href` | `scripts/results/benchmark_h_refinement_2d.json` |
 | **Table 10** | Wall-clock runtimes (component breakdown at $N = 441$ & scaling $N = 167\text{--}2{,}222$) | `python3 run_all.py --bench diagnostics-m2` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
 | **Table 11** | Hyperparameter sensitivity ($k \in \{4,6,8,12\}$, $\widehat{\mathrm{Tol}} \in \{0.40\text{--}1.20\}$, $n_{\mathrm{relax}} \in \{0\text{--}24\}$) | `python3 run_all.py --bench diagnostics-m4` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
-| **Tables 12–15** | 5-lobe starfish & eccentric coaxial cable (spatial & director axes) | `python3 run_all.py --bench complex` | `scripts/results/benchmark_complex_domains_2d.json` |
-| **Table 16** | 3-level eccentric coaxial TEM gap-refinement (6 strategies, $N \approx 300 \to 1{,}207$) | `python3 run_all.py --bench diagnostics-m3` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
+| **Tables 12–14** | 5-lobe starfish (spatial & directors) & eccentric coaxial cable (spatial) | `python3 run_all.py --bench complex` | `scripts/results/benchmark_complex_domains_2d.json` |
+| **Table 15** | 3-level eccentric coaxial TEM gap-refinement (6 strategies, incl. Level-1 baseline, $N \approx 300 \to 1{,}207$) | `python3 run_all.py --bench diagnostics-m3` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
 | **Sec. 4.4 (QMC)** | $s_{\mathrm{div}}$ sweep (Sobol' vs. PDS + Repulsion) & L-shape div-curl least-squares QMC test | `python3 run_all.py --bench diagnostics-m1` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
 
 To run all tests, all benchmark campaigns, and regenerate all 8 figures end-to-end:
