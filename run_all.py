@@ -64,7 +64,7 @@ FIGURES = {
     },
     "8": {
         "name": "Figure 8",
-        "desc": "Eccentric coaxial cable TEM mode (graded directors & analytical vs. VNMM)",
+        "desc": "Eccentric coaxial cable TEM mode (Level-1 cloud & analytical vs. Level-1/Level-3 VNMM)",
         "output": "figures/fig_eccentric_coax_fields.png",
     },
 }
@@ -122,7 +122,7 @@ BENCHMARKS = {
     },
     "diagnostics-m3": {
         "tables": "Table 15",
-        "desc": "M3: 3-level 5-seed eccentric coaxial TEM gap-refinement (6 strategies)",
+        "desc": "M3: 3-level 5-seed eccentric coaxial TEM gap-refinement (8 strategies, incl. D6/D8 palettes)",
         "cmd": ["scripts/benchmark_revision_diagnostics_2d.py", "--part", "m3"],
     },
     "diagnostics-m4": {
@@ -148,7 +148,7 @@ def _run_py(args):
 
 def run_tests():
     print("=" * 80)
-    print("RUNNING AUTOMATED UNIT TESTS (14 TESTS)")
+    print("RUNNING AUTOMATED UNIT TESTS (16 TESTS)")
     print("=" * 80)
     _run_py(["-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py", "-v"])
 
@@ -168,7 +168,7 @@ def main():
         description="Reproducibility CLI for VNMM-NodeCloud-EwC"
     )
     parser.add_argument("--list", action="store_true", help="List available figures and benchmarks.")
-    parser.add_argument("--tests", action="store_true", help="Run automated unit tests (14 tests).")
+    parser.add_argument("--tests", action="store_true", help="Run automated unit tests (16 tests).")
     parser.add_argument("--figures", action="store_true", help="Regenerate all 8 figures from saved JSONs.")
     parser.add_argument("--fig", choices=list(FIGURES.keys()), default=None, help="Regenerate a single figure (1..8).")
     parser.add_argument("--bench", choices=list(BENCHMARKS.keys()), default=None, help="Run a single benchmark suite.")
