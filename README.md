@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Tests](https://img.shields.io/badge/tests-14%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-16%20passed-brightgreen.svg)](tests/)
 
 Official companion codebase and reproducibility package for the research article:
 
@@ -68,7 +68,7 @@ VNMM-NodeCloud-EwC/
 │       ├── benchmark_complex_domains_2d.json
 │       └── benchmark_revision_diagnostics_2d.json
 │
-├── tests/                                          # Automated verification test suite (14 tests)
+├── tests/                                          # Automated verification test suite (16 tests)
 │   ├── __init__.py
 │   ├── test_node_cloud_generators_2d.py            # All 5 domains, 7 generators, grading & assembler tests
 │   └── test_director_generators_2d.py              # All 9 director strategies, nematic & det-ascent checks
@@ -95,7 +95,7 @@ pip install -r requirements.txt
 ```bash
 python3 run_all.py --tests
 ```
-*Expected output:* `Ran 14 tests ... OK`.
+*Expected output:* `Ran 16 tests ... OK`.
 
 ---
 
@@ -118,7 +118,7 @@ python3 run_all.py --list
 | **Figure 5** | Coupled spatial $\times$ directional cross-validation on the L-shape ($N = 280\text{--}287$) | `python3 run_all.py --fig 5` | `figures/fig_spatial_guided_crossval.png` |
 | **Figure 6** | Extended $h$-refinement convergence (square to $N \approx 2{,}222$, disk, L-shape) | `python3 run_all.py --fig 6` | `figures/fig_h_refinement_convergence.png` |
 | **Figure 7** | 5-lobe starfish holomorphic electrostatics (directors & exact vs. VNMM) | `python3 run_all.py --fig 7` | `figures/fig_starfish_fields.png` |
-| **Figure 8** | Eccentric coaxial cable TEM mode (graded directors & exact vs. VNMM) | `python3 run_all.py --fig 8` | `figures/fig_eccentric_coax_fields.png` |
+| **Figure 8** | Eccentric coaxial cable TEM mode (Level-1 cloud & analytical vs. Level-1/Level-3 VNMM) | `python3 run_all.py --fig 8` | `figures/fig_eccentric_coax_fields.png` |
 
 To regenerate **all 8 figures** in seconds from the archived JSON outputs:
 
@@ -141,7 +141,7 @@ python3 run_all.py --figures
 | **Table 10** | Wall-clock runtimes (component breakdown at $N = 441$ & scaling $N = 167\text{--}2{,}222$) | `python3 run_all.py --bench diagnostics-m2` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
 | **Table 11** | Hyperparameter sensitivity ($k \in \{4,6,8,12\}$, $\widehat{\mathrm{Tol}} \in \{0.40\text{--}1.20\}$, $n_{\mathrm{relax}} \in \{0\text{--}24\}$) | `python3 run_all.py --bench diagnostics-m4` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
 | **Tables 12–14** | 5-lobe starfish (spatial & directors) & eccentric coaxial cable (spatial) | `python3 run_all.py --bench complex` | `scripts/results/benchmark_complex_domains_2d.json` |
-| **Table 15** | 3-level eccentric coaxial TEM gap-refinement (6 strategies, incl. Level-1 baseline, $N \approx 300 \to 1{,}207$) | `python3 run_all.py --bench diagnostics-m3` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
+| **Table 15** | 3-level eccentric coaxial TEM gap-refinement (8 strategies, incl. $\mathcal{D}_6/\mathcal{D}_8$ palettes, $N \approx 300 \to 1{,}207$) | `python3 run_all.py --bench diagnostics-m3` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
 | **Sec. 4.4 (QMC)** | $s_{\mathrm{div}}$ sweep (Sobol' vs. PDS + Repulsion) & L-shape div-curl least-squares QMC test | `python3 run_all.py --bench diagnostics-m1` | `scripts/results/benchmark_revision_diagnostics_2d.json` |
 
 To run all tests, all benchmark campaigns, and regenerate all 8 figures end-to-end:
@@ -157,7 +157,7 @@ python3 run_all.py --all
 * **Zero Fallback Across Every Benchmark:** Boundary-seeded `PDS + Repulsion` achieves **0.00% fallback** across all 5 geometries, all random seeds, all refinement levels up to $N \approx 2{,}222$, and all 13 tested hyperparameter combinations.
 * **Spatial Regularity & Grading Gains:** Achieves $\rho_X = 1.86$ and high boundary clearance on curved walls ($0.86\,h$ on the disk, $0.78\,h$ on the starfish). Local grading cuts $H^1$-regular ($\alpha = 4/3$) L-shape error by $32\%\text{--}40\%$ globally ($33\%\text{--}43\%$ near the corner) relative to uniform Cartesian grids and reduces eccentric coaxial TEM error by up to $2.4\times$ globally (up to $4.0\times\text{--}4.2\times$ in the narrow gap) using $17\%$ fewer nodes.
 * **Guided Director Gains & Geometry Adaptivity:** `crossed_4color` reduces median $\kappa(\widehat{\mathbf{A}})$ by $42\%\text{--}47\%$ and PDE error by $24\%\text{--}46\%$ on fixed-cloud benchmarks ($7.7\%\text{--}59.4\%$ across all 20 domain–generator pairs) in only **$2.68\,\mathrm{ms}$** at $N = 441$ ($< 0.8\%$ of total runtime).
-* **Continuous Relaxation on Doubly-Curved TEM Modes:** Across the 3-level eccentric coaxial study ($N \approx 300 \to 1{,}207$), $\lambda_{\mathrm{TEM}}$ decays at $\mathcal{O}(h^2)$ ($1.85\text{--}3.05 \to 0.40\text{--}0.59$) and `nematic_relax` cuts the error of rigid `crossed_4color` nearly in half ($0.0425 \pm 0.0089$ vs. $0.0812 \pm 0.0338$ global; $0.0264$ vs. $0.0528$ gap) with lower conditioning ($\kappa_{\mathrm{med}} = 6.67$).
+* **Continuous Relaxation on Doubly-Curved TEM Modes:** Across the 3-level eccentric coaxial study ($N \approx 300 \to 1{,}207$), $\lambda_{\mathrm{TEM}}$ decays at $\mathcal{O}(h^2)$ ($1.85\text{--}3.05 \to 0.40\text{--}0.60$) and `nematic_relax` cuts the error of rigid `crossed_4color` nearly in half ($0.0425 \pm 0.0089$ vs. $0.0812 \pm 0.0338$ global; $0.0264$ vs. $0.0528$ gap) with lower conditioning ($\kappa_{\mathrm{med}} = 6.67$).
 * **Apparent QMC Paradox & Penalty-Calibrated Refinement:** Extended refinement up to $N \approx 2{,}222$ confirms monotonic $\mathcal{P}^1$ interpolation convergence ($p = 2.10\text{--}2.27$ in $\vec{E}$, $p = 0.86\text{--}1.08$ in $\nabla\times\vec{E}$). Applying the $2\times$ irregular-cloud safety margin ($s_{\mathrm{div}} = 12.0$) eliminates the fine-mesh rebound seen at $s_{\mathrm{div}} = 6.0$ and yields monotonic $k_c$ convergence down to $0.97 \pm 0.03\%$ ($p = 2.40$, $R^2 = 0.992$) for PDS + Repulsion + `crossed_4color`, matching Sobol' + `crossed_4color` ($0.95 \pm 0.11\%$) with nearly $4\times$ lower seed-to-seed standard deviation.
 
 ---
